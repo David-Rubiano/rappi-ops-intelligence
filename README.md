@@ -19,3 +19,13 @@ Página: Pages/insight.py = Sistema de Insights Automáticos
 
 # RUN - para ejecutar el proyecto se debe ejecutar en la terminal el siguiente comando
 streamlit run app.py
+
+## Configuración del Orquestador de envio de correo(n8n)
+
+Para facilitar la evaluación del envío de correos, he incluido el flujo de n8n preconfigurado con los siguientes pasos.
+
+1. Abre tu instancia de n8n.
+2. Ir a Workflows y haz clic en "Add workflow".
+3. Abrir el menú superior derecho y selecciona "Import from File".
+4. Subir el archivo `n8n_workflow_rappi.json` incluido en este repositorio.
+5. Configurar las credenciales en el nodo de correo electrónico y activa el webhook de producción.
