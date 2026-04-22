@@ -1,0 +1,79 @@
+{
+  "name": "EnvioCorreos",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "reporte-rappi",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8dd8fc40-1116-4276-a6a0-6a23b7ad4b01",
+      "name": "Webhook",
+      "webhookId": "0c99b61d-16be-45b1-ab81-45a319c6539f",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.body.email_destino }}",
+        "subject": "Reporte Insights inteligentes",
+        "message": "Hola, compartó el documento con el reporte de insights para Rappi",
+        "options": {
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "=file"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "77525862-8733-44b9-a58b-5dd3cfbc22c6",
+      "name": "Send a message",
+      "webhookId": "ce4aac11-eb34-4c77-8cdc-92b08247af09",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "7cspvgu8kbwxhfPy",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "3169ad8b-6201-4b8c-bf1f-634630434c0e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5a238236013a3022b5203933fee50a398301fd44597605beeb2ed8fce5799836"
+  },
+  "id": "UJoM3e82rk0zdteN",
+  "tags": []
+}
